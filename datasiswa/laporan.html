@@ -1,144 +1,259 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Laporan Data Siswa</title>
+  <meta charset="UTF-8">
+  <title>Dashboard | Sistem Pendataan Siswa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-
-    <style>
-        body {
-            background-color: #f5f6fa;
-            font-family: "Segoe UI", sans-serif;
-        }
-
-        .report-card {
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-        }
-
-        .table thead th {
-            background-color: #0d6efd;
-            color: #fff;
-            text-align: center;
-            vertical-align: middle;
-        }
-
-        .table tbody td {
-            vertical-align: middle;
-        }
-
-        .title {
-            font-weight: 600;
-        }
-
-        .subtitle {
-            color: #6c757d;
-        }
-
-        @media print {
-            body {
-                background: #fff;
-            }
-
-            .btn, .form-select {
-                display: none;
-            }
-
-            .report-card {
-                box-shadow: none;
-                padding: 0;
-            }
-        }
-    </style>
+ <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f9;
+    }
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background-color: #2c3e50;
+      position: fixed;
+      color: #fff;
+    }
+    .sidebar h2 {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #34495e;
+      font-size: 20px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar ul li {
+      padding: 15px 20px;
+      border-bottom: 1px solid #34495e;
+      cursor: pointer;
+    }
+    .sidebar ul li:hover {
+      background-color: #34495e;
+    }
+    .main {
+      margin-left: 240px;
+      padding: 20px;
+    }
+    .header {
+      background-color: #ffffff;
+      padding: 15px 20px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .header p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: #666;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #333;
+    }
+    .card p {
+      margin-top: 10px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #2980b9;
+    }
+    .table-box {
+      margin-top: 30px;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table th, table td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      font-size: 14px;
+    }
+    table th {
+      background-color: #f0f0f0;
+    }
+  </style>
 </head>
 <body>
-
-<div class="container my-5">
-    <div class="report-card">
-
-        <!-- Header -->
-        <div class="text-center mb-4">
-            <h4 class="title">Laporan Data Siswa</h4>
-            <p class="subtitle mb-0">Sistem Informasi Pendataan Siswa SMPIT Insan Kamil</p>
-        </div>
-
-        <!-- Filter -->
-        <div class="row g-2 align-items-center mb-3">
-            <div class="col-md-3">
-                <select class="form-select">
-                    <option>Kelas : Semua</option>
-                    <option>VII A</option>
-                    <option>VII B</option>
-                </select>
-            </div>
-
-            <div class="col-md-3">
-                <select class="form-select">
-                    <option>Status : Semua</option>
-                    <option>Aktif</option>
-                    <option>Tidak Aktif</option>
-                </select>
-            </div>
-
-            <div class="col-md-auto">
-                <button class="btn btn-primary">
-                    🖨 Cetak
-                </button>
-            </div>
-        </div>
-
-        <!-- Tabel -->
-        <div class="table-responsive">
-            <table class="table table-bordered table-hover text-center">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>NIS</th>
-                        <th>Nama Siswa</th>
-                        <th>Kelas</th>
-                        <th>Jenis Kelamin</th>
-                        <th>Alamat</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>2023001</td>
-                        <td class="text-start">Ahmad Fauzi</td>
-                        <td>VII A</td>
-                        <td>Laki-laki</td>
-                        <td class="text-start">Cikarang</td>
-                        <td>
-                            <span class="badge bg-success">Aktif</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>2023002</td>
-                        <td class="text-start">Siti Aisyah</td>
-                        <td>VII B</td>
-                        <td>Perempuan</td>
-                        <td class="text-start">Cibitung</td>
-                        <td>
-                            <span class="badge bg-success">Aktif</span>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Footer -->
-        <div class="text-end mt-3 text-muted">
-            Dicetak oleh Admin | Tanggal : 20/12/2025
-        </div>
-
+  <div id="app">
+    <div class="sidebar">
+      <h2>SMPIT Insan Kamil</h2>
+      <ul>
+        <a href="dashboard.html" class="text-decoration-none text-white"><li>Dashboard</li></a>
+        <a href="datasiswa.html" class="text-decoration-none text-white"><li> Data Siswa</li></a>
+        <a href="dataguru.html" class="text-decoration-none text-white"><li> Data Guru</li></a>
+        <a href="nilaisiswa.html" class="text-decoration-none text-white"><li> Nilai Siswa</li></a>
+        <a href="matapelajaran.html" class="text-decoration-none text-white"><li> Mata Pelajaran</li></a>
+        <a href="pemberitahuan.html" class="text-decoration-none text-white"><li> Pemberitahuan</li></a>
+        <a href="tambahsiswa.html" class="text-decoration-none text-white"><li> Tambah Siswa</li></a>
+        <a href="laporan.html" class="text-decoration-none text-white"><li> Laporan</li></a>
+        <a href="logout.html" class="text-decoration-none text-white"><li> Logout</li></a>
+      </ul>
     </div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  
+    <div class="main">
+      <div class="header">
+        <h1>Dashboard Admin</h1>
+        <p>Sistem Informasi Pendataan Siswa Berbasis Web</p>
+      </div>
+  
+      <div class="card">
+  
+          <!-- Header -->
+          <div class="text-center mb-4">
+              <h4 class="title">Laporan Data Siswa</h4>
+              <p class="subtitle mb-0">Sistem Informasi Pendataan Siswa SMPIT Insan Kamil</p>
+          </div>
+  
+          <!-- Filter -->
+          <div class="row g-2 align-items-center mb-3">
+              <div class="col-md-3">
+                  <select class="form-select">
+                      <option>Kelas : Semua</option>
+                      <option>VII A</option>
+                      <option>VII B</option>
+                  </select>
+              </div>
+  
+              <div class="col-md-3">
+                  <select class="form-select">
+                      <option>Status : Semua</option>
+                      <option>Aktif</option>
+                      <option>Tidak Aktif</option>
+                  </select>
+              </div>
+  
+              <div class="col-md-auto">
+                  <button class="btn btn-primary">
+                      🖨 Cetak
+                  </button>
+              </div>
+          </div>
+  
+          <!-- Tabel -->
+          <div class="table-responsive">
+              <table class="table table-bordered table-hover text-center">
+                  <thead>
+                      <tr>
+                          <th>No</th>
+                          <th>NIS</th>
+                          <th>Nama Siswa</th>
+                          <th>Kelas</th>
+                          <th>Jenis Kelamin</th>
+                          <th>Alamat</th>
+                          <th>Status</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr v-for="(student, index) in students" :key="student.id">
+                          <td>{{ index + 1 }}</td>
+                          <td>{{ student.nis }}</td>
+                          <td class="text-start">{{ student.nama }}</td>
+                          <td>{{ student.kelas }}</td>
+                          <td>{{ student.jenis_kelamin }}</td>
+                          <td class="text-start">{{ student.alamat }}</td>
+                          <td>
+                              <span class="badge bg-success">{{ student.status }}</span>
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+  
+          <!-- Footer -->
+          <div class="text-end mt-3 text-muted">
+              Dicetak oleh Admin | Tanggal : 20/04/2026
+          </div>
+  
+      </div>
+  
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<script>
+  new Vue({
+    el: '#app',
+    data: {
+        students: [
+          { "id": 1, "nis": "2023001", "nama": "Ahmad Fauzi", "kelas": "VII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 2, "nis": "2023002", "nama": "Budi Santoso", "kelas": "VII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 3, "nis": "2023003", "nama": "Citra Dewi", "kelas": "VII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 4, "nis": "2023004", "nama": "Dian Pratama", "kelas": "VII B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 5, "nis": "2023005", "nama": "Eka Wijaya", "kelas": "VII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Aktif" },
+          { "id": 6, "nis": "2023006", "nama": "Farah Adiba", "kelas": "VII C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 7, "nis": "2023007", "nama": "Gilang Ramadhan", "kelas": "VII D", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Pindah" },
+          { "id": 8, "nis": "2023008", "nama": "Hani Fauziah", "kelas": "VII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 9, "nis": "2023009", "nama": "Irfan Hakim", "kelas": "VII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Aktif" },
+          { "id": 10, "nis": "2023010", "nama": "Jihan Aulia", "kelas": "VII E", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Keluar" },
+          { "id": 11, "nis": "2023011", "nama": "Kurniawan Putra", "kelas": "VII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 12, "nis": "2023012", "nama": "Lestari Murni", "kelas": "VII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 13, "nis": "2023013", "nama": "M. Rizki Fadillah", "kelas": "VII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 14, "nis": "2023014", "nama": "Nadia Salsabila", "kelas": "VII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 15, "nis": "2023015", "nama": "Oscar Mahendra", "kelas": "VII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Aktif" },
+          { "id": 16, "nis": "2023016", "nama": "Putri Amelia", "kelas": "VII A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 17, "nis": "2023017", "nama": "Qori Afifah", "kelas": "VII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Pindah" },
+          { "id": 18, "nis": "2023018", "nama": "Raka Satria", "kelas": "VII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 19, "nis": "2023019", "nama": "Sinta Melati", "kelas": "VII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Aktif" },
+          { "id": 20, "nis": "2023020", "nama": "Teguh Purnomo", "kelas": "VII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Keluar" },
+          { "id": 21, "nis": "2023021", "nama": "Umi Kalsum", "kelas": "VIII A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 22, "nis": "2023022", "nama": "Vina Septiani", "kelas": "VIII A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 23, "nis": "2023023", "nama": "Wahyu Nugroho", "kelas": "VIII B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 24, "nis": "2023024", "nama": "Xena Olivia", "kelas": "VIII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 25, "nis": "2023025", "nama": "Yusuf Effendi", "kelas": "VIII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Aktif" },
+          { "id": 26, "nis": "2023026", "nama": "Zahra Kirana", "kelas": "VIII C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Pindah" },
+          { "id": 27, "nis": "2023027", "nama": "Agung Saputra", "kelas": "VIII D", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Aktif" },
+          { "id": 28, "nis": "2023028", "nama": "Bunga Lestari", "kelas": "VIII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 29, "nis": "2023029", "nama": "Cahyo Adi", "kelas": "VIII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Keluar" },
+          { "id": 30, "nis": "2023030", "nama": "Dinda Ayu", "kelas": "VIII E", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Aktif" },
+          { "id": 31, "nis": "2023031", "nama": "Erik Setiawan", "kelas": "VIII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 32, "nis": "2023032", "nama": "Fina Oktaviani", "kelas": "VIII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 33, "nis": "2023033", "nama": "Genta Permana", "kelas": "VIII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 34, "nis": "2023034", "nama": "Hanifah Nur", "kelas": "VIII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 35, "nis": "2023035", "nama": "Iskandar Zulkarnain", "kelas": "VIII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Pindah" },
+          { "id": 36, "nis": "2023036", "nama": "Jasmine Azzahra", "kelas": "IX A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 37, "nis": "2023037", "nama": "Kevin Hermawan", "kelas": "IX A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Aktif" },
+        ],
+    },
+    functions: {
+      // Tambahkan fungsi-fungsi yang diperlukan di sini
+      getTanggalCetak() {
+        let hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+        let bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        const today = new Date();
+        const day = String(today.getDate()).padStart(2, '0');
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const year = today.getFullYear();
+        return `${day}/${bulan[month - 1]}/${year}`;
+      }
+    }
+  });
+</script>
 </body>
 </html>

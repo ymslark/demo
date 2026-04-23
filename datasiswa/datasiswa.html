@@ -100,111 +100,221 @@
   </style>
 </head>
 <body>
+  <div id="app">
+    <div class="sidebar">
+      <h2>SMPIT Insan Kamil</h2>
+      <ul>
+        <a href="dashboard.html" class="text-decoration-none text-white"><li>Dashboard</li></a>
+        <a href="datasiswa.html" class="text-decoration-none text-white"><li> Data Siswa</li></a>
+        <a href="dataguru.html" class="text-decoration-none text-white"><li> Data Guru</li></a>
+        <a href="nilaisiswa.html" class="text-decoration-none text-white"><li> Nilai Siswa</li></a>
+        <a href="matapelajaran.html" class="text-decoration-none text-white"><li> Mata Pelajaran</li></a>
+        <a href="pemberitahuan.html" class="text-decoration-none text-white"><li> Pemberitahuan</li></a>
+        <a href="tambahsiswa.html" class="text-decoration-none text-white"><li> Tambah Siswa</li></a>
+        <a href="laporan.html" class="text-decoration-none text-white"><li> Laporan</li></a>
+        <a href="logout.html" class="text-decoration-none text-white"><li> Logout</li></a>
+      </ul>
+    </div>
 
-  <div class="sidebar">
-    <h2>SMPIT Insan Kamil</h2>
-    <ul>
-      <li><a href="dashboard.html" class="text-decoration-none text-white"> Dashboard</a></li>
-      <li><a href="datasiswa.html" class="text-decoration-none text-white"> Data Siswa</a></li>
-      <li><a href="nilaisiswa.html" class="text-decoration-none text-white"> Nilai Siswa</a></li>
-      <li><a href="matapelajaran.html" class="text-decoration-none text-white"> Mata Pelajaran</a></li>
-      <li><a href="pemberitahuan.html" class="text-decoration-none text-white"> Pemberitahuan</a></li>
-      <li><a href="tambahdatasiswa.html" class="text-decoration-none text-white"> Tambah Siswa</a></li>
-      <li><a href="laporan.html" class="text-decoration-none text-white"> Laporan</a></li>
-      <li><a href="logout.html" class="text-decoration-none text-white"> Logout</a></li>
-    </ul>
-  </div>
-
-  <div class="main">
-    <div class="card">
-      <div class="tabletable-responsive">
-        <h3>Data Siswa Terbaru</h3>
-        <table>
-          <tr>
-            <th>NIS</th>
-            <th>Nama Siswa</th>
-            <th>Kelas</th>
-            <th>Status</th>
-          </tr>
-          <tr>
-            <td>2023001</td>
-            <td>Ahmad Fauzi</td>
-            <td>VII A</td>
-            <td>Aktif</td>
-          </tr>
-          <tr>
-            <td>2023002</td>
-            <td>Siti Aisyah</td>
-            <td>VII B</td>
-            <td>Aktif</td>
-          </tr>
-          <tr>
-            <td>2023003</td>
-            <td>Muhammad Rizki</td>
-            <td>VIII A</td>
-            <td>Aktif</td>
-          </tr>
-        </table>
+    <div class="main">
+      <div class="header">
+        <h1>Dashboard Admin</h1>
+        <p>Sistem Informasi Pendataan Siswa Berbasis Web</p>
+      </div>
+      <div class="card">
+        <div class="table-responsive">
+          <div class="table">
+            <h3>Data Siswa Terbaru</h3>
+            <table>
+              <tr>
+                <th>No</th>
+                <th>NIS</th>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Status</th>
+              </tr>
+              <tr v-for="(student, index) in students" :key="student.id">
+                <td>{{ index + 1 }}</td>
+                <td>{{ student.nis }}</td>
+                <td>{{ student.nama }}</td>
+                <td>{{ student.kelas }}</td>
+                <td>Aktif</td>
+              </tr>
+              <!-- <tr>
+                <td>2023002</td>
+                <td>Siti Aisyah</td>
+                <td>VII B</td>
+                <td>Aktif</td>
+              </tr>
+              <tr>
+                <td>2023003</td>
+                <td>Muhammad Rizki</td>
+                <td>VIII A</td>
+                <td>Aktif</td>
+              </tr> -->
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-box">
+          <h3>Data Siswa</h3>
+          <table>
+            <tr>
+              <th>No</th>
+              <th>NIS</th>
+              <th>Nama Siswa</th>
+              <th>Kelas</th>
+              <th>Jenis Kelamin</th>
+              <th>Alamat</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+            <tr v-for="(student, index) in students2" :key="student.id">
+              <td>{{ index + 1 }}</td>
+              <td>{{ student.nis }}</td>
+              <td>{{ student.nama }}</td>
+              <td>{{ student.kelas }}</td>
+              <td>{{ student.jenis_kelamin }}</td>
+              <td>{{ student.alamat }}</td>
+              <td>{{ student.status }}</td>
+              <td>
+                <button class="btn btn-primary btn-sm">Edit</button>
+                <button class="btn btn-danger btn-sm">Hapus</button>
+              </td>
+            </tr>
+            <tr v-for="(student, index) in students" :key="student.id">
+              <td>{{ index + 64 }}</td>
+              <td>{{ student.nis }}</td>
+              <td>{{ student.nama }}</td>
+              <td>{{ student.kelas }}</td>
+              <td>{{ student.jenis_kelamin }}</td>
+              <td>{{ student.alamat }}</td>
+              <td>{{ student.status }}</td>
+              <td>
+                <button class="btn btn-primary btn-sm">Edit</button>
+                <button class="btn btn-danger btn-sm">Hapus</button>
+              </td>
+            </tr>
+          </table>
       </div>
     </div>
-    <div class="card">
-      <div class="table-box">
-        <h3>Data Siswa</h3>
-        <table>
-          <tr>
-            <th>No</th>
-            <th>NIS</th>
-            <th>Nama Siswa</th>
-            <th>Kelas</th>
-            <th>Jenis Kelamin</th>
-            <th>Alamat</th>
-            <th>Status</th>
-            <th>Aksi</th>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>2023001</td>
-            <td>Ahmad Fauzi</td>
-            <td>VII A</td>
-            <td>Laki-laki</td>
-            <td>Cikarang Utara</td>
-            <td>Aktif</td>
-            <td>
-              <button class="btn-edit">Edit</button>
-              <button class="btn-hapus">Hapus</button>
-            </td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>2023002</td>
-            <td>Siti Aisyah</td>
-            <td>VII B</td>
-            <td>Perempuan</td>
-            <td>Cibitung</td>
-            <td>Aktif</td>
-            <td>
-              <button class="btn-edit">Edit</button>
-              <button class="btn-hapus">Hapus</button>
-            </td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>2023003</td>
-            <td>Muhammad Rizki</td>
-            <td>VIII A</td>
-            <td>Laki-laki</td>
-            <td>Bekasi</td>
-            <td>Aktif</td>
-            <td>
-              <button class="btn btn-primary btn-sm btn-edit">Edit</button>
-              <button class="btn btn-danger btn-sm btn-hapus">Hapus</button>
-            </td>
-          </tr>
-        </table>
+
     </div>
   </div>
-
-  </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<script>
+  new Vue({
+    el: '#app',
+    data: {
+        students: [
+          { "id": 1, "nis": "2023001", "nama": "Ahmad Fauzi", "kelas": "VII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 2, "nis": "2023002", "nama": "Budi Santoso", "kelas": "VII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 3, "nis": "2023003", "nama": "Citra Dewi", "kelas": "VII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 4, "nis": "2023004", "nama": "Dian Pratama", "kelas": "VII B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 5, "nis": "2023005", "nama": "Eka Wijaya", "kelas": "VII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Aktif" },
+          { "id": 6, "nis": "2023006", "nama": "Farah Adiba", "kelas": "VII C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 7, "nis": "2023007", "nama": "Gilang Ramadhan", "kelas": "VII D", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Pindah" },
+          { "id": 8, "nis": "2023008", "nama": "Hani Fauziah", "kelas": "VII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 9, "nis": "2023009", "nama": "Irfan Hakim", "kelas": "VII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Aktif" },
+          { "id": 10, "nis": "2023010", "nama": "Jihan Aulia", "kelas": "VII E", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Keluar" },
+          { "id": 11, "nis": "2023011", "nama": "Kurniawan Putra", "kelas": "VII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 12, "nis": "2023012", "nama": "Lestari Murni", "kelas": "VII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 13, "nis": "2023013", "nama": "M. Rizki Fadillah", "kelas": "VII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 14, "nis": "2023014", "nama": "Nadia Salsabila", "kelas": "VII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 15, "nis": "2023015", "nama": "Oscar Mahendra", "kelas": "VII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Aktif" },
+          { "id": 16, "nis": "2023016", "nama": "Putri Amelia", "kelas": "VII A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 17, "nis": "2023017", "nama": "Qori Afifah", "kelas": "VII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Pindah" },
+          { "id": 18, "nis": "2023018", "nama": "Raka Satria", "kelas": "VII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 19, "nis": "2023019", "nama": "Sinta Melati", "kelas": "VII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Aktif" },
+          { "id": 20, "nis": "2023020", "nama": "Teguh Purnomo", "kelas": "VII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Keluar" },
+          { "id": 21, "nis": "2023021", "nama": "Umi Kalsum", "kelas": "VIII A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 22, "nis": "2023022", "nama": "Vina Septiani", "kelas": "VIII A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 23, "nis": "2023023", "nama": "Wahyu Nugroho", "kelas": "VIII B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 24, "nis": "2023024", "nama": "Xena Olivia", "kelas": "VIII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 25, "nis": "2023025", "nama": "Yusuf Effendi", "kelas": "VIII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Aktif" },
+          { "id": 26, "nis": "2023026", "nama": "Zahra Kirana", "kelas": "VIII C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Pindah" },
+          { "id": 27, "nis": "2023027", "nama": "Agung Saputra", "kelas": "VIII D", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Aktif" },
+          { "id": 28, "nis": "2023028", "nama": "Bunga Lestari", "kelas": "VIII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 29, "nis": "2023029", "nama": "Cahyo Adi", "kelas": "VIII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Keluar" },
+          { "id": 30, "nis": "2023030", "nama": "Dinda Ayu", "kelas": "VIII E", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Aktif" },
+          { "id": 31, "nis": "2023031", "nama": "Erik Setiawan", "kelas": "VIII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 32, "nis": "2023032", "nama": "Fina Oktaviani", "kelas": "VIII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 33, "nis": "2023033", "nama": "Genta Permana", "kelas": "VIII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 34, "nis": "2023034", "nama": "Hanifah Nur", "kelas": "VIII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 35, "nis": "2023035", "nama": "Iskandar Zulkarnain", "kelas": "VIII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Pindah" },
+          { "id": 36, "nis": "2023036", "nama": "Jasmine Azzahra", "kelas": "IX A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 37, "nis": "2023037", "nama": "Kevin Hermawan", "kelas": "IX A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Aktif" },
+        ],
+        students2:[
+                    { "id": 38, "nis": "2023038", "nama": "Larasati Putri", "kelas": "IX B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Keluar" },
+          { "id": 39, "nis": "2023039", "nama": "M. Aldi Syahputra", "kelas": "IX B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Aktif" },
+          { "id": 40, "nis": "2023040", "nama": "Nabila Safitri", "kelas": "IX C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Aktif" },
+          { "id": 41, "nis": "2023041", "nama": "Oki Ardiansyah", "kelas": "IX C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 42, "nis": "2023042", "nama": "Puspita Dewi", "kelas": "IX D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 43, "nis": "2023043", "nama": "Qeisya Maharani", "kelas": "IX D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Pindah" },
+          { "id": 44, "nis": "2023044", "nama": "Rendy Kurniawan", "kelas": "IX E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 45, "nis": "2023045", "nama": "Sari Yulianti", "kelas": "IX E", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Aktif" },
+          { "id": 46, "nis": "2023046", "nama": "Tio Lesmana", "kelas": "IX A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 47, "nis": "2023047", "nama": "Umar Syarif", "kelas": "IX B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Keluar" },
+          { "id": 48, "nis": "2023048", "nama": "Vania Azzura", "kelas": "IX C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 49, "nis": "2023049", "nama": "Winda Pratiwi", "kelas": "IX D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Aktif" },
+          { "id": 50, "nis": "2023050", "nama": "Yoga Aditya", "kelas": "IX E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Aktif" },
+          { "id": 51, "nis": "2023051", "nama": "Zaki Zamzami", "kelas": "VII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 52, "nis": "2023052", "nama": "Aisyah Putri", "kelas": "VII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Pindah" },
+          { "id": 53, "nis": "2023053", "nama": "Bayu Pradana", "kelas": "VII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 54, "nis": "2023054", "nama": "Chelsea Octaviani", "kelas": "VII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 55, "nis": "2023055", "nama": "Daffa Alif", "kelas": "VII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Keluar" },
+          { "id": 56, "nis": "2023056", "nama": "Ella Suryani", "kelas": "VIII A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 57, "nis": "2023057", "nama": "Fajar Maulana", "kelas": "VIII B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Aktif" },
+          { "id": 58, "nis": "2023058", "nama": "Gina Lova", "kelas": "VIII C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 59, "nis": "2023059", "nama": "Haris Munandar", "kelas": "VIII D", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Aktif" },
+          { "id": 60, "nis": "2023060", "nama": "Indah Permatasari", "kelas": "VIII E", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Pindah" },
+          { "id": 61, "nis": "2023061", "nama": "Joko Supriyanto", "kelas": "IX A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 62, "nis": "2023062", "nama": "Karina Maharani", "kelas": "IX B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 63, "nis": "2023063", "nama": "Lukman Hakim", "kelas": "IX C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Keluar" },
+          { "id": 64, "nis": "2023064", "nama": "Mega Cahyani", "kelas": "IX D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 65, "nis": "2023065", "nama": "Nanda Arifin", "kelas": "IX E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Aktif" },
+          { "id": 66, "nis": "2023066", "nama": "Olivia Christy", "kelas": "VII A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 67, "nis": "2023067", "nama": "Pandu Wirawan", "kelas": "VII B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Pindah" },
+          { "id": 68, "nis": "2023068", "nama": "Qonita Luthfiah", "kelas": "VII C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 69, "nis": "2023069", "nama": "Rafi Fauzan", "kelas": "VII D", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Aktif" },
+          { "id": 70, "nis": "2023070", "nama": "Safira Azzahra", "kelas": "VII E", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Keluar" },
+          { "id": 71, "nis": "2023071", "nama": "Taufik Hidayat", "kelas": "VIII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 72, "nis": "2023072", "nama": "Ulfah Nurjannah", "kelas": "VIII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 73, "nis": "2023073", "nama": "Vicky Firmansyah", "kelas": "VIII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 74, "nis": "2023074", "nama": "Wulan Sari", "kelas": "VIII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 75, "nis": "2023075", "nama": "Xavier Jonathan", "kelas": "VIII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Pindah" },
+          { "id": 76, "nis": "2023076", "nama": "Yasmin Azzahra", "kelas": "IX A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 77, "nis": "2023077", "nama": "Zidan Al-Ghifari", "kelas": "IX B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Keluar" },
+          { "id": 78, "nis": "2023078", "nama": "Alifia Ramadhani", "kelas": "IX C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 79, "nis": "2023079", "nama": "Bagus Prasetyo", "kelas": "IX D", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Aktif" },
+          { "id": 80, "nis": "2023080", "nama": "Cindy Lovina", "kelas": "IX E", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Aktif" },
+          { "id": 81, "nis": "2023081", "nama": "Dwiki Septian", "kelas": "VII A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Aktif" },
+          { "id": 82, "nis": "2023082", "nama": "Elma Safitri", "kelas": "VII B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Pindah" },
+          { "id": 83, "nis": "2023083", "nama": "Farel Ardiansyah", "kelas": "VII C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 84, "nis": "2023084", "nama": "Gendis Kinasih", "kelas": "VII D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Keluar" },
+          { "id": 85, "nis": "2023085", "nama": "Hilman Fauzi", "kelas": "VII E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Aktif" },
+          { "id": 86, "nis": "2023086", "nama": "Ira Novita", "kelas": "VIII A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Aktif" },
+          { "id": 87, "nis": "2023087", "nama": "Jefri Kurniawan", "kelas": "VIII B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Aktif" },
+          { "id": 88, "nis": "2023088", "nama": "Kanya Aura", "kelas": "VIII C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 89, "nis": "2023089", "nama": "Leo Pratama", "kelas": "VIII D", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Pindah" },
+          { "id": 90, "nis": "2023090", "nama": "Mila Anjani", "kelas": "VIII E", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Aktif" },
+          { "id": 91, "nis": "2023091", "nama": "Nopal Aditya", "kelas": "IX A", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 2, Jakarta", "status": "Keluar" },
+          { "id": 92, "nis": "2023092", "nama": "Okta Maharani", "kelas": "IX B", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 3, Surabaya", "status": "Aktif" },
+          { "id": 93, "nis": "2023093", "nama": "Putra Alamsyah", "kelas": "IX C", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 4, Bandung", "status": "Aktif" },
+          { "id": 94, "nis": "2023094", "nama": "Qiana Sabrina", "kelas": "IX D", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 5, Yogyakarta", "status": "Aktif" },
+          { "id": 95, "nis": "2023095", "nama": "Rahmat Hidayat", "kelas": "IX E", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 6, Semarang", "status": "Aktif" },
+          { "id": 96, "nis": "2023096", "nama": "Salsha Khairunnisa", "kelas": "VII A", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 7, Jakarta", "status": "Pindah" },
+          { "id": 97, "nis": "2023097", "nama": "Tristan Putra", "kelas": "VII B", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 8, Surabaya", "status": "Aktif" },
+          { "id": 98, "nis": "2023098", "nama": "Uli Artha", "kelas": "VII C", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 9, Bandung", "status": "Aktif" },
+          { "id": 99, "nis": "2023099", "nama": "Verry Andika", "kelas": "VII D", "jenis_kelamin": "Laki-laki", "alamat": "Jl. Ahmad Yani No. 10, Yogyakarta", "status": "Keluar" },
+          { "id": 100, "nis": "2023100", "nama": "Winda Astuti", "kelas": "VII E", "jenis_kelamin": "Perempuan", "alamat": "Jl. Ahmad Yani No. 1, Semarang", "status": "Aktif" }
+        ]
+      }
+    })
+</script>
+
 </body>
 </html>

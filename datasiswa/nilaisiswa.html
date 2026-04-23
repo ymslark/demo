@@ -101,74 +101,170 @@
   </style>
 </head>
 <body>
-
-  <div class="sidebar">
-    <h2>SMPIT Insan Kamil</h2>
-    <ul>
-      <li><a href="dashboard.html" class="text-decoration-none text-white"> Dashboard</a></li>
-      <li><a href="datasiswa.html" class="text-decoration-none text-white"> Data Siswa</a></li>
-      <li><a href="nilaisiswa.html" class="text-decoration-none text-white"> Nilai Siswa</a></li>
-      <li><a href="matapelajaran.html" class="text-decoration-none text-white"> Mata Pelajaran</a></li>
-      <li><a href="pemberitahuan.html" class="text-decoration-none text-white"> Pemberitahuan</a></li>
-      <li><a href="tambahsiswa.html" class="text-decoration-none text-white"> Tambah Siswa</a></li>
-      <li><a href="laporan.html" class="text-decoration-none text-white"> Laporan</a></li>
-      <li><a href="logout.html" class="text-decoration-none text-white"> Logout</a></li>
-    </ul>
-  </div>
-
-  <div class="main">
-
-    <div class="header">
-      <h1>Daftar Nilai Siswa</h1>
-      <p>Sistem Informasi Pendataan Siswa Berbasis Web</p>
+  <div id="app">
+    <div class="sidebar">
+      <h2>SMPIT Insan Kamil</h2>
+      <ul>
+        <a href="dashboard.html" class="text-decoration-none text-white"><li>Dashboard</li></a>
+        <a href="datasiswa.html" class="text-decoration-none text-white"><li> Data Siswa</li></a>
+        <a href="dataguru.html" class="text-decoration-none text-white"><li> Data Guru</li></a>
+        <a href="nilaisiswa.html" class="text-decoration-none text-white"><li> Nilai Siswa</li></a>
+        <a href="matapelajaran.html" class="text-decoration-none text-white"><li> Mata Pelajaran</li></a>
+        <a href="pemberitahuan.html" class="text-decoration-none text-white"><li> Pemberitahuan</li></a>
+        <a href="tambahsiswa.html" class="text-decoration-none text-white"><li> Tambah Siswa</li></a>
+        <a href="laporan.html" class="text-decoration-none text-white"><li> Laporan</li></a>
+        <a href="logout.html" class="text-decoration-none text-white"><li> Logout</li></a>
+      </ul>
     </div>
 
-    <div class="table-box">
-      <h3>Nilai Siswa</h3>
-      <table>
-        <tr>
-          <th>NIS</th>
-          <th>Nama Siswa</th>
-          <th>Kelas</th>
-          <th>Matematika</th>
-          <th>Bahasa Indonesia</th>
-          <th>Bahasa Inggris</th>
-          <th>IPA</th>
-          <th>IPS</th>
-        </tr>
-        <tr>
-          <td>2023001</td>
-          <td>Ahmad Fauzi</td>
-          <td>VII A</td>
-          <td>85</td>
-          <td>90</td>
-          <td>88</td>
-          <td>92</td>
-          <td>87</td>
-        </tr>
-        <tr>
-          <td>2023002</td>
-          <td>Siti Aisyah</td>
-          <td>VII B</td>
-          <td>92</td>
-          <td>88</td>
-          <td>85</td>
-          <td>90</td>
-          <td>91</td>
-        </tr>
-        <tr>
-          <td>2023003</td>
-          <td>Muhammad Rizki</td>
-          <td>VIII A</td>
-          <td>78</td>
-          <td>82</td>
-          <td>80</td>
-          <td>85</td>
-          <td>83</td>
-      </table>
+    <div class="main">
+
+      <div class="header">
+        <h1>Daftar Nilai Siswa</h1>
+        <p>Sistem Informasi Pendataan Siswa Berbasis Web</p>
+      </div>
+
+      <div class="table-box">
+        <h3>Nilai Siswa</h3>
+        <table>
+          <tr>
+            <th>No</th>
+            <th>NIS</th>
+            <th>Nama Siswa</th>
+            <th>Kelas</th>
+            <th>Matematika</th>
+            <th>Bahasa Indonesia</th>
+            <th>Bahasa Inggris</th>
+            <th>IPA</th>
+            <th>IPS</th>
+          </tr>
+          <tr v-for="(student, index) in students" :key="student.NIS">
+            <td>{{ index + 1 }}</td>
+            <td>{{ student.NIS }}</td>
+            <td>{{ student.Nama_Siswa }}</td>
+            <td>{{ student.Kelas }}</td>
+            <td>{{ student.Matematika }}</td>
+            <td>{{ student.Bahasa_Indonesia }}</td>
+            <td>{{ student.Bahasa_Inggris }}</td>
+            <td>{{ student.IPA }}</td>
+            <td>{{ student.IPS }}</td>
+          </tr>
+        </table>
+      </div>
+
     </div>
 
   </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<script>
+  new Vue({
+    el: '#app',
+    data: {
+      students: [
+            { "NIS": "2024001", "Nama_Siswa": "Abimanyu Putradinata", "Kelas": "VII A", "Matematika": 85, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 78, "IPA": 88, "IPS": 82 },
+            { "NIS": "2024002", "Nama_Siswa": "Binar Cahya Ramadhani", "Kelas": "VII A", "Matematika": 72, "Bahasa_Indonesia": 85, "Bahasa_Inggris": 90, "IPA": 75, "IPS": 80 },
+            { "NIS": "2024003", "Nama_Siswa": "Cakrawangsa Wijayanto", "Kelas": "VII B", "Matematika": 90, "Bahasa_Indonesia": 82, "Bahasa_Inggris": 85, "IPA": 92, "IPS": 78 },
+            { "NIS": "2024004", "Nama_Siswa": "Damar Wulaningtyas", "Kelas": "VII B", "Matematika": 68, "Bahasa_Indonesia": 75, "Bahasa_Inggris": 70, "IPA": 72, "IPS": 80 },
+            { "NIS": "2024005", "Nama_Siswa": "Elang Perkasa Wicaksono", "Kelas": "VII C", "Matematika": 95, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 85, "IPA": 90, "IPS": 86 },
+            { "NIS": "2024006", "Nama_Siswa": "Falahuddin Al-Ghifari", "Kelas": "VII C", "Matematika": 78, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 82, "IPA": 76, "IPS": 85 },
+            { "NIS": "2024007", "Nama_Siswa": "Gading Samudra Kencana", "Kelas": "VII D", "Matematika": 82, "Bahasa_Indonesia": 75, "Bahasa_Inggris": 80, "IPA": 78, "IPS": 75 },
+            { "NIS": "2024008", "Nama_Siswa": "Hanum Sekar Tanjung", "Kelas": "VII D", "Matematika": 70, "Bahasa_Indonesia": 85, "Bahasa_Inggris": 88, "IPA": 80, "IPS": 84 },
+            { "NIS": "2024009", "Nama_Siswa": "Ibrahim Al-Farabi", "Kelas": "VII E", "Matematika": 88, "Bahasa_Indonesia": 90, "Bahasa_Inggris": 85, "IPA": 92, "IPS": 88 },
+            { "NIS": "2024010", "Nama_Siswa": "Jatmiko Kusuma Wardhana", "Kelas": "VII E", "Matematika": 75, "Bahasa_Indonesia": 82, "Bahasa_Inggris": 80, "IPA": 78, "IPS": 90 },
+            { "NIS": "2024011", "Nama_Siswa": "Karimah Aisyah Nadhira", "Kelas": "VIII A", "Matematika": 85, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 82, "IPA": 88, "IPS": 84 },
+            { "NIS": "2024012", "Nama_Siswa": "Laksana Adi Nugraha", "Kelas": "VIII A", "Matematika": 90, "Bahasa_Indonesia": 85, "Bahasa_Inggris": 88, "IPA": 85, "IPS": 82 },
+            { "NIS": "2024013", "Nama_Siswa": "Maharani Sekar Arum", "Kelas": "VIII B", "Matematika": 78, "Bahasa_Indonesia": 90, "Bahasa_Inggris": 85, "IPA": 80, "IPS": 88 },
+            { "NIS": "2024014", "Nama_Siswa": "Narendra Baskara Adhi", "Kelas": "VIII B", "Matematika": 70, "Bahasa_Indonesia": 75, "Bahasa_Inggris": 72, "IPA": 68, "IPS": 70 },
+            { "NIS": "2024015", "Nama_Siswa": "Oktaviani Putri Lestari", "Kelas": "VIII C", "Matematika": 92, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 90, "IPA": 85, "IPS": 86 },
+            { "NIS": "2024016", "Nama_Siswa": "Pamungkas Arya Wirawan", "Kelas": "VIII C", "Matematika": 80, "Bahasa_Indonesia": 82, "Bahasa_Inggris": 78, "IPA": 84, "IPS": 80 },
+            { "NIS": "2024017", "Nama_Siswa": "Qalbi Syahida Rahmah", "Kelas": "VIII D", "Matematika": 88, "Bahasa_Indonesia": 85, "Bahasa_Inggris": 86, "IPA": 90, "IPS": 85 },
+            { "NIS": "2024018", "Nama_Siswa": "Rangga Sapta Mahendra", "Kelas": "VIII D", "Matematika": 76, "Bahasa_Indonesia": 78, "Bahasa_Inggris": 80, "IPA": 75, "IPS": 82 },
+            { "NIS": "2024019", "Nama_Siswa": "Salsabila Khairunnisa", "Kelas": "VIII E", "Matematika": 85, "Bahasa_Indonesia": 90, "Bahasa_Inggris": 88, "IPA": 86, "IPS": 89 },
+            { "NIS": "2024020", "Nama_Siswa": "Tegar Satria Perkasa", "Kelas": "VIII E", "Matematika": 70, "Bahasa_Indonesia": 72, "Bahasa_Inggris": 68, "IPA": 75, "IPS": 70 },
+            { "NIS": "2024021", "Nama_Siswa": "Umayyah Zahra Nisa", "Kelas": "IX A", "Matematika": 88, "Bahasa_Indonesia": 85, "Bahasa_Inggris": 90, "IPA": 92, "IPS": 86 },
+            { "NIS": "2024022", "Nama_Siswa": "Vikram Aditama Putra", "Kelas": "IX A", "Matematika": 92, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 85, "IPA": 88, "IPS": 84 },
+            { "NIS": "2024023", "Nama_Siswa": "Wening Puspita Ayu", "Kelas": "IX B", "Matematika": 78, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 82, "IPA": 80, "IPS": 85 },
+            { "NIS": "2024024", "Nama_Siswa": "Yudhistira Mahardika", "Kelas": "IX B", "Matematika": 85, "Bahasa_Indonesia": 82, "Bahasa_Inggris": 80, "IPA": 86, "IPS": 82 },
+            { "NIS": "2024025", "Nama_Siswa": "Zahrani Nur Fadhilah", "Kelas": "IX C", "Matematika": 90, "Bahasa_Indonesia": 95, "Bahasa_Inggris": 88, "IPA": 92, "IPS": 90 },
+            { "NIS": "2024026", "Nama_Siswa": "Althaf Rizqi Ramadhan", "Kelas": "IX C", "Matematika": 82, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 85, "IPA": 78, "IPS": 80 },
+            { "NIS": "2024027", "Nama_Siswa": "Bramantyo Wicaksono", "Kelas": "IX D", "Matematika": 88, "Bahasa_Indonesia": 90, "Bahasa_Inggris": 85, "IPA": 88, "IPS": 86 },
+            { "NIS": "2024028", "Nama_Siswa": "Citra Ayuningtyas", "Kelas": "IX D", "Matematika": 75, "Bahasa_Indonesia": 78, "Bahasa_Inggris": 80, "IPA": 72, "IPS": 78 },
+            { "NIS": "2024029", "Nama_Siswa": "Dirgantara Hanif Rais", "Kelas": "IX E", "Matematika": 86, "Bahasa_Indonesia": 84, "Bahasa_Inggris": 88, "IPA": 85, "IPS": 87 },
+            { "NIS": "2024030", "Nama_Siswa": "Endah Permatasari", "Kelas": "IX E", "Matematika": 78, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 82, "IPA": 76, "IPS": 80 },
+            { "NIS": "2024031", "Nama_Siswa": "Fabian Arrafi Putra", "Kelas": "VII A", "Matematika": 82, "Bahasa_Indonesia": 78, "Bahasa_Inggris": 85, "IPA": 80, "IPS": 83 },
+            { "NIS": "2024032", "Nama_Siswa": "Gavrilla Nazwa Azzahra", "Kelas": "VII A", "Matematika": 90, "Bahasa_Indonesia": 85, "Bahasa_Inggris": 88, "IPA": 86, "IPS": 84 },
+            { "NIS": "2024033", "Nama_Siswa": "Harsya Wiradinata", "Kelas": "VII B", "Matematika": 75, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 78, "IPA": 82, "IPS": 85 },
+            { "NIS": "2024034", "Nama_Siswa": "Iskandar Zulkarnaen", "Kelas": "VII B", "Matematika": 85, "Bahasa_Indonesia": 82, "Bahasa_Inggris": 80, "IPA": 88, "IPS": 80 },
+            { "NIS": "2024035", "Nama_Siswa": "Jasmin Aulia Rahma", "Kelas": "VII C", "Matematika": 92, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 90, "IPA": 85, "IPS": 88 },
+            { "NIS": "2024036", "Nama_Siswa": "Khalisa Azkiya Shofa", "Kelas": "VII C", "Matematika": 70, "Bahasa_Indonesia": 75, "Bahasa_Inggris": 72, "IPA": 78, "IPS": 74 },
+            { "NIS": "2024037", "Nama_Siswa": "Lintang Samudra Biru", "Kelas": "VII D", "Matematika": 88, "Bahasa_Indonesia": 86, "Bahasa_Inggris": 85, "IPA": 90, "IPS": 87 },
+            { "NIS": "2024038", "Nama_Siswa": "Muzakki Al-Fatih", "Kelas": "VII D", "Matematika": 78, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 82, "IPA": 76, "IPS": 79 },
+            { "NIS": "2024039", "Nama_Siswa": "Najwa Aulia Shafira", "Kelas": "VII E", "Matematika": 85, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 84, "IPA": 86, "IPS": 90 },
+            { "NIS": "2024040", "Nama_Siswa": "Omar Daffa Al-Asy'ari", "Kelas": "VII E", "Matematika": 80, "Bahasa_Indonesia": 78, "Bahasa_Inggris": 85, "IPA": 82, "IPS": 80 },
+            { "NIS": "2024041", "Nama_Siswa": "Puan Maharani Kirana", "Kelas": "VIII A", "Matematika": 90, "Bahasa_Indonesia": 92, "Bahasa_Inggris": 88, "IPA": 85, "IPS": 89 },
+            { "NIS": "2024042", "Nama_Siswa": "Qays Ahmad Fawwaz", "Kelas": "VIII A", "Matematika": 82, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 85, "IPA": 78, "IPS": 82 },
+            { "NIS": "2024043", "Nama_Siswa": "Raden Roro Sekar Arum", "Kelas": "VIII B", "Matematika": 95, "Bahasa_Indonesia": 90, "Bahasa_Inggris": 92, "IPA": 88, "IPS": 91 },
+            { "NIS": "2024044", "Nama_Siswa": "Satria Bima Yudha", "Kelas": "VIII B", "Matematika": 72, "Bahasa_Indonesia": 75, "Bahasa_Inggris": 70, "IPA": 74, "IPS": 76 },
+            { "NIS": "2024045", "Nama_Siswa": "Thalita Azzahra Putri", "Kelas": "VIII C", "Matematika": 88, "Bahasa_Indonesia": 85, "Bahasa_Inggris": 90, "IPA": 86, "IPS": 85 },
+            { "NIS": "2024046", "Nama_Siswa": "Umar Faruq bin Hasan", "Kelas": "VIII C", "Matematika": 80, "Bahasa_Indonesia": 78, "Bahasa_Inggris": 82, "IPA": 80, "IPS": 78 },
+            { "NIS": "2024047", "Nama_Siswa": "Vio Letisha Chandra", "Kelas": "VIII D", "Matematika": 85, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 84, "IPA": 90, "IPS": 86 },
+            { "NIS": "2024048", "Nama_Siswa": "Wibisono Surya Atmaja", "Kelas": "VIII D", "Matematika": 78, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 76, "IPA": 75, "IPS": 82 },
+            { "NIS": "2024049", "Nama_Siswa": "Xena Aurelya Maharani", "Kelas": "VIII E", "Matematika": 92, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 90, "IPA": 85, "IPS": 89 },
+            { "NIS": "2024050", "Nama_Siswa": "Yosua Evander Nainggolan", "Kelas": "VIII E", "Matematika": 75, "Bahasa_Indonesia": 78, "Bahasa_Inggris": 80, "IPA": 72, "IPS": 77 },
+            { "NIS": "2024051", "Nama_Siswa": "Zerlinda Putri Kamila", "Kelas": "IX A", "Matematika": 88, "Bahasa_Indonesia": 86, "Bahasa_Inggris": 90, "IPA": 85, "IPS": 88 },
+            { "NIS": "2024052", "Nama_Siswa": "Achmad Zaky Al-Farizi", "Kelas": "IX A", "Matematika": 78, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 82, "IPA": 76, "IPS": 80 },
+            { "NIS": "2024053", "Nama_Siswa": "Bening Cahya Pratiwi", "Kelas": "IX B", "Matematika": 92, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 85, "IPA": 90, "IPS": 86 },
+            { "NIS": "2024054", "Nama_Siswa": "Candramawa Kusuma", "Kelas": "IX B", "Matematika": 70, "Bahasa_Indonesia": 75, "Bahasa_Inggris": 72, "IPA": 68, "IPS": 74 },
+            { "NIS": "2024055", "Nama_Siswa": "Darrel Athalla Putra", "Kelas": "IX C", "Matematika": 85, "Bahasa_Indonesia": 82, "Bahasa_Inggris": 88, "IPA": 84, "IPS": 83 },
+            { "NIS": "2024056", "Nama_Siswa": "Elysia Salsabila Wardani", "Kelas": "IX C", "Matematika": 80, "Bahasa_Indonesia": 85, "Bahasa_Inggris": 80, "IPA": 82, "IPS": 85 },
+            { "NIS": "2024057", "Nama_Siswa": "Fachry Al-Fathir", "Kelas": "IX D", "Matematika": 90, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 86, "IPA": 92, "IPS": 87 },
+            { "NIS": "2024058", "Nama_Siswa": "Ghaniya Auliya Rahmah", "Kelas": "IX D", "Matematika": 76, "Bahasa_Indonesia": 78, "Bahasa_Inggris": 75, "IPA": 80, "IPS": 78 },
+            { "NIS": "2024059", "Nama_Siswa": "Hanif Aditya Nugraha", "Kelas": "IX E", "Matematika": 88, "Bahasa_Indonesia": 85, "Bahasa_Inggris": 90, "IPA": 86, "IPS": 88 },
+            { "NIS": "2024060", "Nama_Siswa": "Inaya Shafina Azzura", "Kelas": "IX E", "Matematika": 72, "Bahasa_Indonesia": 75, "Bahasa_Inggris": 78, "IPA": 74, "IPS": 76 },
+            { "NIS": "2024061", "Nama_Siswa": "Jalu Rinengga Jiwa", "Kelas": "VII A", "Matematika": 84, "Bahasa_Indonesia": 82, "Bahasa_Inggris": 86, "IPA": 88, "IPS": 82 },
+            { "NIS": "2024062", "Nama_Siswa": "Kamila Nur Ramadhani", "Kelas": "VII A", "Matematika": 91, "Bahasa_Indonesia": 87, "Bahasa_Inggris": 84, "IPA": 89, "IPS": 85 },
+            { "NIS": "2024063", "Nama_Siswa": "Lutfhi Hakim Durori", "Kelas": "VII B", "Matematika": 77, "Bahasa_Indonesia": 83, "Bahasa_Inggris": 79, "IPA": 81, "IPS": 84 },
+            { "NIS": "2024064", "Nama_Siswa": "Mariam Siti Barokah", "Kelas": "VII B", "Matematika": 86, "Bahasa_Indonesia": 84, "Bahasa_Inggris": 81, "IPA": 87, "IPS": 81 },
+            { "NIS": "2024065", "Nama_Siswa": "Nabil Arya Wicaksana", "Kelas": "VII C", "Matematika": 93, "Bahasa_Indonesia": 89, "Bahasa_Inggris": 87, "IPA": 86, "IPS": 89 },
+            { "NIS": "2024066", "Nama_Siswa": "Ocha Ayunda Putri", "Kelas": "VII C", "Matematika": 71, "Bahasa_Indonesia": 76, "Bahasa_Inggris": 73, "IPA": 77, "IPS": 75 },
+            { "NIS": "2024067", "Nama_Siswa": "Prabu Dewangga Sakti", "Kelas": "VII D", "Matematika": 89, "Bahasa_Indonesia": 85, "Bahasa_Inggris": 88, "IPA": 91, "IPS": 86 },
+            { "NIS": "2024068", "Nama_Siswa": "Qotrunnada Azzahra", "Kelas": "VII D", "Matematika": 79, "Bahasa_Indonesia": 81, "Bahasa_Inggris": 83, "IPA": 77, "IPS": 80 },
+            { "NIS": "2024069", "Nama_Siswa": "Rasya Ahmad Farrel", "Kelas": "VII E", "Matematika": 87, "Bahasa_Indonesia": 89, "Bahasa_Inggris": 85, "IPA": 87, "IPS": 91 },
+            { "NIS": "2024070", "Nama_Siswa": "Shafina Aulia Kirana", "Kelas": "VII E", "Matematika": 81, "Bahasa_Indonesia": 79, "Bahasa_Inggris": 86, "IPA": 83, "IPS": 81 },
+            { "NIS": "2024071", "Nama_Siswa": "Tamara Ayu Lestari", "Kelas": "VIII A", "Matematika": 86, "Bahasa_Indonesia": 83, "Bahasa_Inggris": 89, "IPA": 84, "IPS": 88 },
+            { "NIS": "2024072", "Nama_Siswa": "Ucok Fernando Sihombing", "Kelas": "VIII A", "Matematika": 79, "Bahasa_Indonesia": 77, "Bahasa_Inggris": 81, "IPA": 79, "IPS": 83 },
+            { "NIS": "2024073", "Nama_Siswa": "Vanesha Kirana Putri", "Kelas": "VIII B", "Matematika": 94, "Bahasa_Indonesia": 91, "Bahasa_Inggris": 93, "IPA": 89, "IPS": 90 },
+            { "NIS": "2024074", "Nama_Siswa": "Wahyu Nur Fathoni", "Kelas": "VIII B", "Matematika": 73, "Bahasa_Indonesia": 76, "Bahasa_Inggris": 71, "IPA": 75, "IPS": 77 },
+            { "NIS": "2024075", "Nama_Siswa": "Xandria Maharani", "Kelas": "VIII C", "Matematika": 89, "Bahasa_Indonesia": 86, "Bahasa_Inggris": 91, "IPA": 87, "IPS": 86 },
+            { "NIS": "2024076", "Nama_Siswa": "Yusril Ihza Mahendra", "Kelas": "VIII C", "Matematika": 81, "Bahasa_Indonesia": 79, "Bahasa_Inggris": 83, "IPA": 81, "IPS": 79 },
+            { "NIS": "2024077", "Nama_Siswa": "Zaskia Meutia Hafizhah", "Kelas": "VIII D", "Matematika": 86, "Bahasa_Indonesia": 89, "Bahasa_Inggris": 85, "IPA": 91, "IPS": 87 },
+            { "NIS": "2024078", "Nama_Siswa": "Akmal Faiz Prasetyo", "Kelas": "VIII D", "Matematika": 77, "Bahasa_Indonesia": 81, "Bahasa_Inggris": 77, "IPA": 76, "IPS": 83 },
+            { "NIS": "2024079", "Nama_Siswa": "Bintang Maharani Putri", "Kelas": "VIII E", "Matematika": 93, "Bahasa_Indonesia": 89, "Bahasa_Inggris": 91, "IPA": 86, "IPS": 90 },
+            { "NIS": "2024080", "Nama_Siswa": "Chandra Aditya Pratama", "Kelas": "VIII E", "Matematika": 74, "Bahasa_Indonesia": 77, "Bahasa_Inggris": 79, "IPA": 73, "IPS": 78 },
+            { "NIS": "2024081", "Nama_Siswa": "Dinar Ayu Sekartaji", "Kelas": "IX A", "Matematika": 89, "Bahasa_Indonesia": 87, "Bahasa_Inggris": 91, "IPA": 86, "IPS": 89 },
+            { "NIS": "2024082", "Nama_Siswa": "Erik Maulana Ikhsan", "Kelas": "IX A", "Matematika": 79, "Bahasa_Indonesia": 81, "Bahasa_Inggris": 83, "IPA": 77, "IPS": 81 },
+            { "NIS": "2024083", "Nama_Siswa": "Febriyanti Cahya Puspita", "Kelas": "IX B", "Matematika": 93, "Bahasa_Indonesia": 89, "Bahasa_Inggris": 86, "IPA": 91, "IPS": 87 },
+            { "NIS": "2024084", "Nama_Siswa": "Gibril Faris Mumtaz", "Kelas": "IX B", "Matematika": 71, "Bahasa_Indonesia": 76, "Bahasa_Inggris": 73, "IPA": 69, "IPS": 75 },
+            { "NIS": "2024085", "Nama_Siswa": "Haura Amirah Fauziyyah", "Kelas": "IX C", "Matematika": 86, "Bahasa_Indonesia": 83, "Bahasa_Inggris": 89, "IPA": 85, "IPS": 84 },
+            { "NIS": "2024086", "Nama_Siswa": "Ikhsan Nugraha Rahmat", "Kelas": "IX C", "Matematika": 81, "Bahasa_Indonesia": 86, "Bahasa_Inggris": 81, "IPA": 83, "IPS": 86 },
+            { "NIS": "2024087", "Nama_Siswa": "Jehan Putri Salsabila", "Kelas": "IX D", "Matematika": 91, "Bahasa_Indonesia": 89, "Bahasa_Inggris": 87, "IPA": 93, "IPS": 88 },
+            { "NIS": "2024088", "Nama_Siswa": "Kemas Rizky Fadillah", "Kelas": "IX D", "Matematika": 77, "Bahasa_Indonesia": 79, "Bahasa_Inggris": 76, "IPA": 81, "IPS": 79 },
+            { "NIS": "2024089", "Nama_Siswa": "Luthfiyyah Aulia Zahra", "Kelas": "IX E", "Matematika": 89, "Bahasa_Indonesia": 86, "Bahasa_Inggris": 91, "IPA": 87, "IPS": 89 },
+            { "NIS": "2024090", "Nama_Siswa": "Mikail Arkananta Putra", "Kelas": "IX E", "Matematika": 73, "Bahasa_Indonesia": 76, "Bahasa_Inggris": 79, "IPA": 75, "IPS": 77 },
+            { "NIS": "2024091", "Nama_Siswa": "Nayla Azkia Sukma", "Kelas": "VII A", "Matematika": 85, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 82, "IPA": 86, "IPS": 90 },
+            { "NIS": "2024092", "Nama_Siswa": "Omar Haidar Al-Asy'ari", "Kelas": "VII A", "Matematika": 83, "Bahasa_Indonesia": 81, "Bahasa_Inggris": 87, "IPA": 84, "IPS": 82 },
+            { "NIS": "2024093", "Nama_Siswa": "Priscilla Aurelia Ginting", "Kelas": "VII B", "Matematika": 92, "Bahasa_Indonesia": 88, "Bahasa_Inggris": 86, "IPA": 90, "IPS": 87 },
+            { "NIS": "2024094", "Nama_Siswa": "Qaulan Sadida Ramzy", "Kelas": "VII B", "Matematika": 74, "Bahasa_Indonesia": 77, "Bahasa_Inggris": 80, "IPA": 76, "IPS": 79 },
+            { "NIS": "2024095", "Nama_Siswa": "Rafasya Althaf Zaki", "Kelas": "VII C", "Matematika": 90, "Bahasa_Indonesia": 86, "Bahasa_Inggris": 89, "IPA": 92, "IPS": 85 },
+            { "NIS": "2024096", "Nama_Siswa": "Syarafina Aulia Ramadhani", "Kelas": "VII C", "Matematika": 80, "Bahasa_Indonesia": 83, "Bahasa_Inggris": 78, "IPA": 82, "IPS": 86 },
+            { "NIS": "2024097", "Nama_Siswa": "Tristan Rafi Darmawan", "Kelas": "VII D", "Matematika": 87, "Bahasa_Indonesia": 84, "Bahasa_Inggris": 85, "IPA": 89, "IPS": 83 },
+            { "NIS": "2024098", "Nama_Siswa": "Umaira Shalihah Hasanah", "Kelas": "VII D", "Matematika": 76, "Bahasa_Indonesia": 80, "Bahasa_Inggris": 82, "IPA": 78, "IPS": 81 },
+            { "NIS": "2024099", "Nama_Siswa": "Veronica Aprilia Manurung", "Kelas": "VII E", "Matematika": 84, "Bahasa_Indonesia": 87, "Bahasa_Inggris": 90, "IPA": 83, "IPS": 88 },
+            { "NIS": "2024100", "Nama_Siswa": "Wijaya Kusuma Wardana", "Kelas": "VII E", "Matematika": 82, "Bahasa_Indonesia": 79, "Bahasa_Inggris": 84, "IPA": 86, "IPS": 80 }
+          ]
+    }
+  });
+</script>
 </body>
 </html>
