@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | Sistem Pendataan Siswa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+ <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f9;
+    }
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background-color: #2c3e50;
+      position: fixed;
+      color: #fff;
+    }
+    .sidebar h2 {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #34495e;
+      font-size: 20px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar ul li {
+      padding: 15px 20px;
+      border-bottom: 1px solid #34495e;
+      cursor: pointer;
+    }
+    .sidebar ul li:hover {
+      background-color: #34495e;
+    }
+    .main {
+      margin-left: 240px;
+      padding: 20px;
+    }
+    .header {
+      background-color: #ffffff;
+      padding: 15px 20px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .header p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: #666;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #333;
+    }
+    .card p {
+      margin-top: 10px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #2980b9;
+    }
+    .table-box {
+      margin-top: 30px;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table th, table td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      font-size: 14px;
+    }
+    table th {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>SMPIT Insan Kamil</h2>
+    <ul>
+      <li><a href="dashboard.html" class="text-decoration-none text-white"> Dashboard</a></li>
+      <li><a href="datasiswa.html" class="text-decoration-none text-white"> Data Siswa</a></li>
+      <li><a href="nilaisiswa.html" class="text-decoration-none text-white"> Nilai Siswa</a></li>
+      <li><a href="matapelajaran.html" class="text-decoration-none text-white"> Mata Pelajaran</a></li>
+      <li><a href="pemberitahuan.html" class="text-decoration-none text-white"> Pemberitahuan</a></li>
+      <li><a href="tambahsiswa.html" class="text-decoration-none text-white"> Tambah Siswa</a></li>
+      <li><a href="laporan.html" class="text-decoration-none text-white"> Laporan</a></li>
+      <li><a href="logout.html" class="text-decoration-none text-white"> Logout</a></li>
+    </ul>
+  </div>
+
+  <div class="main">
+
+    <div class="header">
+      <h1>Daftar Nilai Siswa</h1>
+      <p>Sistem Informasi Pendataan Siswa Berbasis Web</p>
+    </div>
+
+    <div class="table-box">
+      <h3>Nilai Siswa</h3>
+      <table>
+        <tr>
+          <th>NIS</th>
+          <th>Nama Siswa</th>
+          <th>Kelas</th>
+          <th>Matematika</th>
+          <th>Bahasa Indonesia</th>
+          <th>Bahasa Inggris</th>
+          <th>IPA</th>
+          <th>IPS</th>
+        </tr>
+        <tr>
+          <td>2023001</td>
+          <td>Ahmad Fauzi</td>
+          <td>VII A</td>
+          <td>85</td>
+          <td>90</td>
+          <td>88</td>
+          <td>92</td>
+          <td>87</td>
+        </tr>
+        <tr>
+          <td>2023002</td>
+          <td>Siti Aisyah</td>
+          <td>VII B</td>
+          <td>92</td>
+          <td>88</td>
+          <td>85</td>
+          <td>90</td>
+          <td>91</td>
+        </tr>
+        <tr>
+          <td>2023003</td>
+          <td>Muhammad Rizki</td>
+          <td>VIII A</td>
+          <td>78</td>
+          <td>82</td>
+          <td>80</td>
+          <td>85</td>
+          <td>83</td>
+      </table>
+    </div>
+
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
